@@ -870,11 +870,11 @@ section h2.sec-script{
   padding:30px 14px 26px;
   background:linear-gradient(180deg,rgba(42,4,4,.58),rgba(56,5,5,.32));
   border:1px solid var(--line-strong);
-  clip-path:inset(0 0 100% 0);
   opacity:0;
-  transition:clip-path 1.15s var(--ease-silk),opacity .7s var(--ease);
+  transform:translateY(18px) scale(.985);
+  transition:opacity .85s var(--ease),transform .9s var(--ease-silk);
 }
-.plaque.in{clip-path:inset(0 0 0% 0);opacity:1}
+.plaque.in{opacity:1;transform:none}
 .plaque::before{
   content:"";
   position:absolute;
@@ -2449,8 +2449,26 @@ section h2.sec-script{
         io.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.02 });
   rvEls.forEach(el => io.observe(el));
+
+  function revealInView() {
+    if (!revealed) return;
+    let remaining = 0;
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    rvEls.forEach(el => {
+      if (el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 48 && r.bottom > -48) {
+        el.classList.add('in');
+        io.unobserve(el);
+      } else {
+        remaining++;
+      }
+    });
+    if (remaining === 0) window.removeEventListener('scroll', revealInView);
+  }
+  window.addEventListener('scroll', revealInView, { passive: true });
 
   const WEDDING_AT = new Date('2026-11-29T08:00:00+05:30').getTime();
   const cdEl = $('cd');
@@ -2536,6 +2554,7 @@ section h2.sec-script{
         io.unobserve(el);
         io.observe(el);
       });
+      revealInView();
     }, 920);
 
     setTimeout(() => {
