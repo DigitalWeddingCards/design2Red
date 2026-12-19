@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Digital Wedding Cards//Varun & Spandana Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:varun-spandana-wedding-20261129@digitalweddingcards
+DTSTAMP:20261129T000000Z
+DTSTART:20261129T023000Z
+DTEND:20261129T040000Z
+SUMMARY:Varun & Spandana - Wedding
+LOCATION:Spectra Convention Center
+DESCRIPTION:Together with their families\, Varun Muniraju & Spandana Somanna request the honour of your presence at their wedding.\nMaps: https://maps.app.goo.gl/cjvwtNDyLFfZ75UD8?g_st=ac
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
